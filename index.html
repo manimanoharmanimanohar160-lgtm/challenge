@@ -3,582 +3,542 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jewellery Dashboard</title>
-    <!-- Tailwind CSS -->
+    <title>Golden Glow Jewels</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'primary-gold': '#B8860B', /* Darker, richer gold */
-                        'secondary-silver': '#C0C0C0',
-                        'dark-bg': '#0F0F0F', /* Deeper background */
-                        'dark-card': '#1A1A1A',
-                        'accent-red': '#B22222',
-                    },
-                }
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FFD700 0%, #FFB6C1 100%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-50px);
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
             }
         }
-    </script>
-    <style>
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFD700, #B8860B);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .silver-gradient-text {
-            background: linear-gradient(135deg, #C0C0C0, #E0E0E0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .diamond-gradient-text {
-            background: linear-gradient(135deg, #E0E0E0, #F5F5F5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .card-hover-effect:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-        .tab-button.active {
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            transform: translateY(-2px);
-        }
-        .swiper-button {
+        .search-input {
+            width: 0;
+            opacity: 0;
             transition: all 0.3s ease-in-out;
         }
-        .swiper-button:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+        .search-input.active {
+            width: 200px;
+            opacity: 1;
+        }
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-item {
+            min-width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .slider-content {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 0.75rem;
+        }
+        .slider-nav button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            padding: 1rem 0.75rem;
+            cursor: pointer;
+            border: none;
+            z-index: 10;
+        }
+        .slider-nav .prev {
+            left: 0;
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        .slider-nav .next {
+            right: 0;
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot.active {
+            background-color: #FFD700;
         }
     </style>
-    <!-- Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-dark-bg text-gray-100 font-sans">
+<body class="text-gray-800">
 
-    <!-- Main Navigation Bar -->
-    <nav class="bg-dark-card border-b border-gray-800 py-4 px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between shadow-lg">
-        <div class="flex items-center space-x-8 mb-4 sm:mb-0">
-            <a href="#" class="text-2xl font-bold tracking-widest gold-gradient-text">JEWELLERY INC.</a>
-            <div class="hidden sm:flex space-x-6 text-sm text-gray-400">
-                <a href="#" class="hover:text-primary-gold transition-colors duration-200">Home</a>
-                <a href="#" class="hover:text-primary-gold transition-colors duration-200">Collections</a>
-                <a href="#" class="hover:text-primary-gold transition-colors duration-200">About Us</a>
-                <a href="#" class="hover:text-primary-gold transition-colors duration-200" id="my-cart-link">My Cart</a>
-            </div>
-        </div>
-
-        <div class="flex items-center space-x-4 w-full sm:w-auto">
-            <div class="relative w-full sm:w-72">
-                <input type="text" placeholder="Search for jewellery..." class="w-full bg-gray-800 text-gray-100 placeholder-gray-500 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-primary-gold">
-                <svg xmlns="http://www.w3.org/2000/svg" class="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-            <div class="flex space-x-2 text-gray-400">
-                <button class="p-2 hover:text-primary-gold transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                </button>
-                <button class="p-2 hover:text-primary-gold transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 22.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
-                </button>
-                <button id="cart-icon-button" class="relative p-2 hover:text-primary-gold transition-colors duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                    <span id="cart-counter" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-accent-red rounded-full">0</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-    
-    <!-- Main Dashboard Container -->
-    <div class="min-h-screen p-4 sm:p-8 flex flex-col items-center">
-
-        <!-- Header -->
-        <header class="w-full max-w-7xl text-center mb-10">
-            <h1 class="text-5xl sm:text-6xl font-bold tracking-tight gold-gradient-text">Our Exquisite Collections</h1>
-            <p class="mt-4 text-sm sm:text-lg text-gray-400">Discover timeless elegance and modern design crafted with perfection.</p>
-        </header>
-
-        <!-- Advertisement Slider -->
-        <div class="relative w-full max-w-7xl mb-12 rounded-xl overflow-hidden shadow-2xl">
-            <div id="slider-container" class="flex transition-transform duration-700 ease-in-out">
-                <!-- Slides will be injected here by JS -->
-            </div>
-            <button id="prev-slide" class="swiper-button absolute top-1/2 left-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-            </button>
-            <button id="next-slide" class="swiper-button absolute top-1/2 right-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-        </div>
-
-        <!-- Navigation Tabs -->
-        <nav class="w-full max-w-2xl mb-10">
-            <ul class="flex justify-center space-x-2 sm:space-x-4 p-2 bg-dark-card rounded-full shadow-inner">
-                <li><button id="tab-gold" class="tab-button px-4 py-2 sm:px-6 sm:py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300">Gold</button></li>
-                <li><button id="tab-silver" class="tab-button px-4 py-2 sm:px-6 sm:py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300">Silver</button></li>
-                <li><button id="tab-diamond" class="tab-button px-4 py-2 sm:px-6 sm:py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300">Diamond</button></li>
-            </ul>
-        </nav>
-
-        <!-- Product Grid Container -->
-        <main class="w-full max-w-7xl">
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Product cards will be dynamically inserted here -->
-            </div>
-        </main>
-    </div>
-
-    <!-- Modals -->
-    <!-- Product Detail Modal -->
-    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center p-4 z-50">
-        <div class="bg-dark-card rounded-2xl p-6 sm:p-8 w-full max-w-md relative border border-gray-700 shadow-2xl">
-            <button id="close-product-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <div id="product-modal-content" class="text-center"></div>
+    <!-- Custom Modal for Messages (re-used for multiple purposes) -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage" class="text-lg font-semibold mb-4"></p>
+            <button onclick="closeModal('messageModal')" class="px-6 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Close</button>
         </div>
     </div>
 
-    <!-- Cart Modal -->
-    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center p-4 z-50">
-        <div class="bg-dark-card rounded-2xl p-6 sm:p-8 w-full max-w-md relative border border-gray-700 shadow-2xl">
-            <button id="close-cart-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <h2 class="text-3xl font-bold mb-6 gold-gradient-text">My Cart</h2>
-            <div id="cart-items" class="max-h-80 overflow-y-auto mb-6"></div>
-            <div id="cart-summary" class="hidden mt-6 pt-4 border-t border-gray-700">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-lg font-bold">Total:</span>
-                    <span id="cart-total" class="text-3xl font-bold gold-gradient-text"></span>
+    <!-- User Profile Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content text-left max-w-sm">
+            <h2 class="text-2xl font-bold mb-6 text-center">Sign In / Sign Up</h2>
+            <form id="userForm" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
                 </div>
-                <button id="proceed-to-checkout-btn" class="w-full bg-primary-gold text-black font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105 duration-300">
-                    Proceed to Checkout
-                </button>
-            </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Sign In</button>
+            </form>
+            <p class="mt-4 text-center text-sm text-gray-500">
+                Don't have an account? <a href="#" id="signup-link" class="text-yellow-600 font-bold hover:underline">Sign Up</a>
+            </p>
         </div>
     </div>
-    
-    <!-- Payment Modal -->
-    <div id="payment-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center p-4 z-50">
-        <div class="bg-dark-card rounded-2xl p-6 sm:p-8 w-full max-w-md relative border border-gray-700 shadow-2xl">
-            <button id="close-payment-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <h2 class="text-3xl font-bold mb-6 gold-gradient-text">Select Payment Method</h2>
-            <div class="flex flex-col space-y-4">
-                <button id="cod-btn" class="w-full bg-gray-800 text-gray-200 py-3 px-6 rounded-full transition-all duration-300 hover:bg-primary-gold hover:text-black font-semibold">
-                    Cash on Delivery
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content text-left max-w-lg">
+            <h2 class="text-2xl font-bold mb-4 text-center">Checkout</h2>
+            <div id="checkout-product-details" class="bg-gray-100 p-4 rounded-lg mb-6">
+                <!-- Product details will be dynamically inserted here -->
+            </div>
+            <div class="space-y-4">
+                <button onclick="simulatePayment('Cash on Delivery')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors flex items-center justify-center">
+                    <i class="fas fa-money-bill-wave mr-2"></i> Cash on Delivery
                 </button>
-                <button id="upi-btn" class="w-full bg-gray-800 text-gray-200 py-3 px-6 rounded-full transition-all duration-300 hover:bg-primary-gold hover:text-black font-semibold">
-                    Pay with UPI
+                <button onclick="simulatePayment('UPI')" class="w-full px-6 py-3 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <i class="fas fa-mobile-alt mr-2"></i> UPI Payment
                 </button>
             </div>
+            <button onclick="closeModal('checkoutModal')" class="w-full mt-4 text-sm font-medium text-gray-500 hover:text-gray-700">Cancel</button>
         </div>
     </div>
-    
-    <!-- UPI Payment QR Modal -->
-    <div id="upi-qr-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center p-4 z-50">
-        <div class="bg-dark-card rounded-2xl p-6 sm:p-8 w-full max-w-sm relative border border-gray-700 shadow-2xl text-center">
-            <button id="close-upi-qr-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <h2 class="text-3xl font-bold mb-4 gold-gradient-text">Scan to Pay</h2>
-            <p class="text-gray-400 mb-6">Please scan the QR code to complete your payment.</p>
-            <img src="https://placehold.co/256x256/2a2a2a/B8860B?text=UPI%20QR%20Code" alt="UPI QR Code" class="w-full max-w-[256px] mx-auto rounded-lg">
-            <button id="upi-confirm-btn" class="mt-6 w-full bg-primary-gold text-black font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105 duration-300">
-                Confirm Payment
+
+    <!-- Payment Receipt Modal -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content text-left max-w-lg">
+            <h2 class="text-2xl font-bold mb-4 text-center text-green-600">Payment Successful!</h2>
+            <div id="receipt-details" class="bg-gray-100 p-6 rounded-lg mb-6">
+                <!-- Receipt details will be dynamically inserted here -->
+            </div>
+            <button onclick="closeModal('receiptModal')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">
+                Done
             </button>
         </div>
     </div>
 
-    <!-- Receipt Modal -->
-    <div id="receipt-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center p-4 z-50">
-        <div class="bg-dark-card rounded-2xl p-6 sm:p-8 w-full max-w-md relative border border-gray-700 shadow-2xl">
-            <button id="close-receipt-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <div id="receipt-content" class="text-center"></div>
+    <!-- Header -->
+    <header class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wide text-gray-900">
+                Golden Glow
+            </a>
+            <nav class="flex items-center space-x-6">
+                <ul class="flex space-x-6 items-center">
+                    <li><a href="#collections" class="text-sm font-medium hover:text-yellow-600 transition-colors">Collections</a></li>
+                    <li><a href="#about" class="text-sm font-medium hover:text-yellow-600 transition-colors">About Us</a></li>
+                    <li><a href="#contact" class="text-sm font-medium hover:text-yellow-600 transition-colors">Contact</a></li>
+                </ul>
+                <!-- Search Input and Button -->
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="search-input" class="search-input rounded-full border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-200 px-4 py-2 text-sm" placeholder="Search for jewels...">
+                    <button id="search-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-search"></i></button>
+                </div>
+                <!-- User and Cart Buttons -->
+                <button id="user-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-user"></i></button>
+                <button id="cart-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-shopping-cart"></i></button>
+            </nav>
         </div>
-    </div>
-    
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Hero Section -->
+        <section class="text-center py-20 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">Crafted With Perfection</h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Discover our exquisite collection of handcrafted jewelry, designed to add a touch of timeless elegance to every moment.
+            </p>
+            <a href="#collections" class="px-8 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-lg hover:bg-yellow-600 transition-colors transform hover:scale-105">
+                Explore The Collection
+            </a>
+        </section>
+
+        <!-- Advertisement Slider Section -->
+        <section class="my-10">
+            <div class="slider-container">
+                <div class="slider-wrapper" id="slider-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/FFD700/FFF?text=Limited+Time+Offer+-+20%25+OFF')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Sparkling Summer Sale!</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Get **20% OFF** on all diamond necklaces.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/E8D293/333?text=Special+Discount+-+Shop+Now')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Celebrate With Gold</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Enjoy **15% OFF** on our entire gold collection.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/F1C376/333?text=Free+Earrings+on+Purchase')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Complimentary Earrings</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Get a **FREE** pair of pearl earrings on purchases above ₹50,000.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <button class="prev" onclick="prevSlide()">&#10094;</button>
+                    <button class="next" onclick="nextSlide()">&#10095;</button>
+                </div>
+                <div class="slider-dots" id="slider-dots">
+                    <!-- Dots will be added here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">About Golden Glow</h2>
+            <div class="text-center max-w-4xl mx-auto space-y-4 text-gray-700">
+                <p>Welcome to **Golden Glow Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
+                <p>Our journey began with a simple mission: to create breathtaking jewelry that combines traditional craftsmanship with modern design. Each piece is meticulously handcrafted by skilled artisans who pour their heart and soul into every detail. We use only the finest ethically sourced materials, from stunning **diamonds** and **precious gemstones** to high-quality **gold** and **silver**, ensuring every creation is a masterpiece of enduring beauty.</p>
+                <p>We are dedicated to providing our customers with an unforgettable experience, offering a collection that is as diverse and beautiful as the people who wear it. Whether you are celebrating a special occasion or simply treating yourself, Golden Glow Jewels is here to help you shine.</p>
+            </div>
+        </section>
+
+        <!-- Collections Section -->
+        <section id="collections" class="py-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-10">Our Collections</h2>
+            <div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 (Add to Cart enabled) -->
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring" alt="Diamond Ring" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Eternal Diamond Ring</h3>
+                    <p class="text-gray-600 text-sm">A symbol of timeless love.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,25,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Eternal Diamond Ring" data-price="125000" data-image="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring">Add to Cart</button>
+                </div>
+                <!-- Product Card 2 (Add to Cart enabled) -->
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace" alt="Gold Necklace" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Serene Gold Necklace</h3>
+                    <p class="text-gray-600 text-sm">Elegant and gracefully simple.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹70,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Serene Gold Necklace" data-price="70000" data-image="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace">Add to Cart</button>
+                </div>
+                <!-- Product Card 3 (Now "Add to Cart") -->
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings" alt="Pearl Earrings" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Luminous Pearl Earrings</h3>
+                    <p class="text-gray-600 text-sm">A classic for any occasion.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹35,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Luminous Pearl Earrings" data-price="35000" data-image="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings">Add to Cart</button>
+                </div>
+                <!-- Product Card 4 (Now "Add to Cart") -->
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet" alt="Silver Bracelet" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Mystic Silver Bracelet</h3>
+                    <p class="text-gray-600 text-sm">Intricate design, modern feel.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹24,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Mystic Silver Bracelet" data-price="24000" data-image="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet">Add to Cart</button>
+                </div>
+                <!-- More Jewellery Products -->
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Emerald+Pendant" alt="Emerald Pendant" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Radiant Emerald Pendant</h3>
+                    <p class="text-gray-600 text-sm">A splash of vibrant color.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,50,000</p>
+                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs" alt="Ruby Studs" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Fiery Ruby Studs</h3>
+                    <p class="text-gray-600 text-sm">Bold and beautiful.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹54,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Fiery Ruby Studs" data-price="54000" data-image="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet" alt="Rose Gold Bracelet" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Delicate Rose Bracelet</h3>
+                    <p class="text-gray-600 text-sm">Feminine and enchanting.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹48,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Delicate Rose Bracelet" data-price="48000" data-image="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E8D293/333?text=Sapphire+Necklace" alt="Sapphire Necklace" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Deep Sapphire Necklace</h3>
+                    <p class="text-gray-600 text-sm">A stunning deep blue hue.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,75,000</p>
+                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">Contact Us</h2>
+            <div class="text-center max-w-2xl mx-auto space-y-4 text-gray-700">
+                <p>We would love to hear from you. Whether you have a question about our products, need assistance with a custom order, or just want to share your experience, our team is here to help.</p>
+                <div class="space-y-2 mt-6">
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-envelope text-yellow-600 text-xl"></i>
+                        <span class="text-lg">info@goldenglowjewels.com</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-phone-alt text-yellow-600 text-xl"></i>
+                        <span class="text-lg">+91 98765 43210</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-map-marker-alt text-yellow-600 text-xl"></i>
+                        <span class="text-lg">123 Jewel Street, Mumbai, India</span>
+                    </div>
+                </div>
+                <p class="mt-6">Feel free to reach out to us during our business hours, Monday to Saturday, from 10 AM to 7 PM.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg mt-10">
+        <div class="container mx-auto px-4 py-8 text-center text-gray-600">
+            <p>&copy; 2024 Golden Glow Jewels. All rights reserved.</p>
+        </div>
+    </footer>
+
     <script>
-        // IIFE for encapsulation
-        (function() {
-            // Mock data for jewellery products with SVG images
-            const jewelleryData = {
-                gold: [
-                    { id: 1, name: "Gold Bangle", description: "An elegant, handcrafted 24k gold bangle with intricate floral engravings. A timeless piece for any collection.", price: "₹50,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-primary-gold"><path d="M 20 50 Q 50 10 80 50 Q 50 90 20 50 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 35 50 C 45 35 55 35 65 50 C 55 65 45 65 35 50 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>' },
-                    { id: 2, name: "Gold Hoop Earrings", description: "Classic gold hoop earrings, a versatile accessory suitable for both casual and formal wear. Made from polished 18k gold.", price: "₹25,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" class="w-full h-full text-primary-gold"><circle cx="25" cy="25" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="75" cy="25" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M 25 7 Q 25 15 33 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M 75 7 Q 75 15 83 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' },
-                    { id: 3, name: "Gold Chain", description: "A sleek and stylish 14k gold box chain. Perfect for layering with other necklaces or wearing on its own.", price: "₹35,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" class="w-full h-full text-primary-gold"><ellipse cx="15" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="30" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="45" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="60" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="75" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="90" cy="25" rx="7" ry="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>' },
-                    { id: 4, name: "Gold Pendant", description: "A beautifully crafted 22k gold pendant with a delicate floral design and a polished finish.", price: "₹20,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-primary-gold"><circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="10" fill="currentColor"/><circle cx="50" cy="25" r="5" fill="currentColor"/><circle cx="25" cy="50" r="5" fill="currentColor"/><circle cx="50" cy="75" r="5" fill="currentColor"/><circle cx="75" cy="50" r="5" fill="currentColor"/></svg>' },
-                ],
-                silver: [
-                    { id: 7, name: "Silver Bracelet", description: "A stylish silver bracelet with a modern, minimalist design. A great piece for everyday wear.", price: "₹8,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-secondary-silver"><path d="M 20 40 Q 50 10 80 40 Q 50 70 20 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 35 45 C 45 35 55 35 65 45" fill="none" stroke="currentColor" stroke-width="2"/></svg>' },
-                    { id: 8, name: "Silver Studs", description: "Minimalist sterling silver studs perfect for daily wear. Their simplicity makes them a perfect match for any outfit.", price: "₹3,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" class="w-full h-full text-secondary-silver"><circle cx="25" cy="25" r="10" fill="currentColor"/><circle cx="75" cy="25" r="10" fill="currentColor"/><path d="M 25 15 L 20 25 L 30 25 Z" fill="none" stroke="white" stroke-width="1"/><path d="M 75 15 L 70 25 L 80 25 Z" fill="none" stroke="white" stroke-width="1"/></svg>' },
-                    { id: 9, name: "Silver Anklet", description: "A delicate silver anklet with a small charm, perfect for adding a subtle touch of elegance to your look.", price: "₹4,500", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-secondary-silver"><path d="M 10 50 C 30 20 70 20 90 50 S 70 80 50 80 S 30 80 10 50 Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="50" r="5" fill="currentColor"/><circle cx="50" cy="50" r="5" fill="currentColor"/><circle cx="70" cy="50" r="5" fill="currentColor"/></svg>' },
-                    { id: 10, name: "Silver Ring Set", description: "A set of three stackable sterling silver rings. Wear them together or separately to create your own unique style.", price: "₹6,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-secondary-silver"><circle cx="50" cy="40" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="4"/></svg>' },
-                ],
-                diamond: [
-                    { id: 13, name: "Diamond Solitaire Ring", description: "A stunning 1.5 carat solitaire diamond ring set in 18k white gold. This ring is perfect for a special occasion.", price: "₹1,50,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-white"><path d="M 50 20 L 40 40 L 60 40 Z" fill="currentColor"/><polygon points="50 20, 45 30, 50 40, 55 30" fill="none" stroke="gray" stroke-width="1"/><circle cx="50" cy="65" r="20" fill="none" stroke="currentColor" stroke-width="4"/></svg>' },
-                    { id: 14, name: "Diamond Stud Earrings", description: "Brilliant diamond studs with a secure backing. Each earring features a half-carat diamond, for a total of one carat.", price: "₹85,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" class="w-full h-full text-white"><polygon points="25 20, 20 25, 25 30, 30 25" fill="currentColor"/><polygon points="75 20, 70 25, 75 30, 80 25" fill="currentColor"/></svg>' },
-                    { id: 15, name: "Diamond Pendant Necklace", description: "A delicate necklace featuring a cluster of sparkling diamonds. A perfect piece for adding a touch of glamour to your look.", price: "₹1,10,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-white"><path d="M 10 50 Q 50 20 90 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="currentColor"/><circle cx="45" cy="55" r="3" fill="currentColor"/><circle cx="55" cy="55" r="3" fill="currentColor"/></svg>' },
-                    { id: 16, name: "Diamond Bracelet", description: "A full-band diamond bracelet with a secure clasp. A stunning piece that will be cherished for a lifetime.", price: "₹2,00,000", svgContent: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full text-white"><path d="M 20 40 Q 50 10 80 40 Q 50 70 20 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="30" r="4" fill="currentColor"/><circle cx="60" cy="30" r="4" fill="currentColor"/></svg>' },
-                ],
-            };
+        // Custom message box function
+        function showModal(modalId, message = '') {
+            const modal = document.getElementById(modalId);
+            if (message) {
+                const modalMessage = document.getElementById('modalMessage');
+                modalMessage.textContent = message;
+            }
+            modal.style.display = 'flex';
+        }
 
-            const advertisementData = [
-                { title: "Diwali Special", text: "20% off on all Diamond jewellery!", image: "https://placehold.co/1200x400/B8860B/0F0F0F?text=Diwali+Special%0A20%25+OFF" },
-                { title: "New Arrivals", text: "Explore our stunning new collection of gold pendants.", image: "https://placehold.co/1200x400/FFD700/0F0F0F?text=New+Gold+Pendants" },
-                { title: "Wedding Collection", text: "Get a free gift with every bridal set purchase.", image: "https://placehold.co/1200x400/C0C0C0/0F0F0F?text=Exclusive+Bridal+Sets" },
-            ];
+        // Function to close any modal by its ID
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+        }
 
-            // DOM Elements
-            const productGrid = document.getElementById('product-grid');
-            const goldTab = document.getElementById('tab-gold');
-            const silverTab = document.getElementById('tab-silver');
-            const diamondTab = document.getElementById('tab-diamond');
-            const productModal = document.getElementById('product-modal');
-            const productModalContent = document.getElementById('product-modal-content');
-            const closeProductModalBtn = document.getElementById('close-product-modal');
-            const cartModal = document.getElementById('cart-modal');
-            const cartItemsContainer = document.getElementById('cart-items');
-            const cartSummary = document.getElementById('cart-summary');
-            const cartTotalDisplay = document.getElementById('cart-total');
-            const closeCartModalBtn = document.getElementById('close-cart-modal');
-            const cartIconButton = document.getElementById('cart-icon-button');
-            const myCartLink = document.getElementById('my-cart-link');
-            const cartCounter = document.getElementById('cart-counter');
-            const proceedToCheckoutBtn = document.getElementById('proceed-to-checkout-btn');
-            const paymentModal = document.getElementById('payment-modal');
-            const closePaymentModalBtn = document.getElementById('close-payment-modal');
-            const codBtn = document.getElementById('cod-btn');
-            const upiBtn = document.getElementById('upi-btn');
-            const upiQrModal = document.getElementById('upi-qr-modal');
-            const closeUpiQrModalBtn = document.getElementById('close-upi-qr-modal');
-            const upiConfirmBtn = document.getElementById('upi-confirm-btn');
-            const receiptModal = document.getElementById('receipt-modal');
-            const closeReceiptModalBtn = document.getElementById('close-receipt-modal');
-            const receiptContent = document.getElementById('receipt-content');
-            const sliderContainer = document.getElementById('slider-container');
-            const prevSlideBtn = document.getElementById('prev-slide');
-            const nextSlideBtn = document.getElementById('next-slide');
+        // Add to Cart button functionality - now only on selected products
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productName = e.target.dataset.name;
+                const productPrice = e.target.dataset.price;
+                const productImage = e.target.dataset.image;
 
-            // Cart state
-            let cart = [];
-
-            // Initial state
-            let currentTab = 'gold';
-            let currentSlide = 0;
-
-            // Function to format price string to a number
-            const parsePrice = (priceString) => {
-                return parseInt(priceString.replace(/₹|,/g, ''), 10);
-            };
-
-            // Function to update the cart counter
-            const updateCartCounter = () => {
-                cartCounter.textContent = cart.length;
-                cartCounter.classList.toggle('hidden', cart.length === 0);
-            };
-
-            // Function to add a product to the cart
-            const addToCart = (product) => {
-                cart.push(product);
-                updateCartCounter();
-                showProductModal('Item Added!', `<p class="text-gray-400 mb-4">${product.name} has been added to your cart.</p>`);
-            };
-
-            // Function to remove a product from the cart
-            const removeFromCart = (productId) => {
-                const initialLength = cart.length;
-                cart = cart.filter(item => item.id !== productId);
-                if (cart.length < initialLength) {
-                    updateCartCounter();
-                    showCartDetails(); // Re-render the cart view
-                }
-            };
-            
-            // Function to display the cart content
-            const showCartDetails = () => {
-                const total = cart.reduce((sum, item) => sum + parsePrice(item.price), 0);
-                
-                if (cart.length > 0) {
-                    cartItemsContainer.innerHTML = cart.map(item => `
-                        <div class="flex items-center justify-between py-2 border-b border-gray-700 last:border-b-0">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-12 h-12 flex-shrink-0">
-                                    ${item.svgContent}
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-semibold">${item.name}</h3>
-                                    <p class="text-primary-gold text-sm">${item.price}</p>
-                                </div>
-                            </div>
-                            <button class="text-red-500 hover:text-red-700 transition-colors duration-200" onclick="removeFromCart(${item.id})">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6 0a1 1 0 11-2 0v6a1 1 0 112 0V8z" clip-rule="evenodd" />
-                                </svg>
-                            </button>
+                const checkoutDetails = document.getElementById('checkout-product-details');
+                checkoutDetails.innerHTML = `
+                    <div class="flex items-center space-x-4 mb-4">
+                        <img src="${productImage}" alt="${productName}" class="w-24 h-24 rounded-lg">
+                        <div>
+                            <p class="font-bold text-lg">${productName}</p>
+                            <p class="text-sm text-gray-600">Price: ₹${productPrice}</p>
                         </div>
-                    `).join('');
-                    cartSummary.classList.remove('hidden');
-                    cartTotalDisplay.textContent = `₹${total.toLocaleString('en-IN')}`;
+                    </div>
+                    <p class="text-xl font-bold text-center">Total: <span class="text-yellow-600">₹${productPrice}</span></p>
+                `;
+
+                showModal('checkoutModal');
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const productContainer = document.getElementById('product-container');
+        const productCards = document.querySelectorAll('.product-card');
+
+        searchBtn.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            searchInput.focus();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            productCards.forEach(card => {
+                const productName = card.querySelector('.product-name').textContent.toLowerCase();
+                if (productName.includes(searchTerm)) {
+                    card.style.display = 'block';
                 } else {
-                    cartItemsContainer.innerHTML = '<p class="text-gray-400 mb-4 text-center">Your cart is empty.</p>';
-                    cartSummary.classList.add('hidden');
+                    card.style.display = 'none';
                 }
+            });
+        });
 
-                cartModal.classList.remove('hidden');
-                cartModal.classList.add('flex');
-            };
+        // User profile and sign-in functionality
+        document.getElementById('user-btn').addEventListener('click', () => {
+            showModal('userModal');
+        });
 
-            // Function to generate and render product cards
-            const renderProducts = (category) => {
-                productGrid.innerHTML = ''; // Clear previous content
-                const products = jewelleryData[category];
-                products.forEach(product => {
-                    const card = document.createElement('div');
-                    card.className = 'bg-dark-card rounded-xl shadow-lg p-6 transition-transform duration-300 card-hover-effect cursor-pointer border border-gray-800';
-                    card.innerHTML = `
-                        <!-- SVG Image Container -->
-                        <div class="flex items-center justify-center w-full h-48 sm:h-56 mb-4 rounded-lg bg-gray-800 p-2">
-                            ${product.svgContent}
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-semibold mb-2">${product.name}</h3>
-                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">${product.description}</p>
-                        <span class="text-xl sm:text-2xl font-bold ${category}-gradient-text">${product.price}</span>
-                    `;
-                    card.addEventListener('click', () => showProductDetails(product));
-                    productGrid.appendChild(card);
-                });
-            };
+        document.getElementById('userForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            // Simple validation
+            if (email) {
+                closeModal('userModal');
+                showModal('messageModal', `Success! Signed in as ${email}.`);
+            } else {
+                showModal('messageModal', 'Please enter a valid email address.');
+            }
+        });
 
-            // Function to handle tab switching
-            const switchTab = (tab) => {
-                currentTab = tab;
-                document.querySelectorAll('.tab-button').forEach(btn => {
-                    btn.classList.remove('bg-primary-gold', 'text-black', 'bg-secondary-silver', 'text-black', 'bg-white', 'text-black', 'active');
-                    btn.classList.add('bg-gray-700', 'text-gray-100');
-                });
-                const activeBtn = document.getElementById(`tab-${tab}`);
-                if (tab === 'gold') {
-                    activeBtn.classList.remove('bg-gray-700', 'text-gray-100');
-                    activeBtn.classList.add('bg-primary-gold', 'text-black', 'active');
-                } else if (tab === 'silver') {
-                    activeBtn.classList.remove('bg-gray-700', 'text-gray-100');
-                    activeBtn.classList.add('bg-secondary-silver', 'text-black', 'active');
-                } else if (tab === 'diamond') {
-                    activeBtn.classList.remove('bg-gray-700', 'text-gray-100');
-                    activeBtn.classList.add('bg-white', 'text-black', 'active');
-                }
-                renderProducts(currentTab);
-            };
+        document.getElementById('signup-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal('messageModal', 'Sign Up functionality is under development.');
+        });
+        
+        // Function to simulate payment
+        function simulatePayment(paymentMethod) {
+            closeModal('checkoutModal');
 
-            // Function to show product details in modal
-            const showProductDetails = (product) => {
-                productModalContent.innerHTML = `
-                    <div class="flex items-center justify-center w-full h-48 sm:h-56 mb-4">
-                        ${product.svgContent || ''}
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold mb-2 gold-gradient-text">${product.name}</h2>
-                    <p class="text-gray-300 mb-4">${product.description}</p>
-                    <p class="text-xl sm:text-2xl font-bold ${currentTab}-gradient-text">${product.price}</p>
-                    <button id="add-to-cart-btn" class="mt-6 w-full bg-primary-gold text-black font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105 duration-300">
-                        Add to Cart
-                    </button>
-                `;
-                productModal.classList.remove('hidden');
-                productModal.classList.add('flex');
-
-                document.getElementById('add-to-cart-btn').addEventListener('click', () => {
-                    addToCart(product);
-                });
-            };
-
-            // Function to close a modal
-            const closeModal = (modal) => {
-                modal.classList.remove('flex');
-                modal.classList.add('hidden');
-            };
+            const checkoutDetails = document.getElementById('checkout-product-details').innerHTML;
+            const receiptDetails = document.getElementById('receipt-details');
             
-            // Function to show a generic modal message
-            const showProductModal = (title, messageHtml) => {
-                productModalContent.innerHTML = `
-                    <h2 class="text-2xl sm:text-3xl font-bold mb-2 gold-gradient-text">${title}</h2>
-                    ${messageHtml}
-                `;
-                productModal.classList.remove('hidden');
-                productModal.classList.add('flex');
-            };
+            receiptDetails.innerHTML = `
+                ${checkoutDetails}
+                <div class="mt-4 border-t pt-4 text-sm text-gray-700">
+                    <p><strong>Payment Method:</strong> ${paymentMethod}</p>
+                    <p><strong>Order ID:</strong> #${Math.floor(Math.random() * 1000000)}</p>
+                    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                </div>
+            `;
+            
+            showModal('receiptModal');
+        }
 
-            // Function to display receipt
-            const showReceipt = (paymentMethod) => {
-                const total = cart.reduce((sum, item) => sum + parsePrice(item.price), 0);
-                const orderNumber = Math.floor(Math.random() * 1000000);
-                const paymentTime = new Date().toLocaleString();
-                const itemsHtml = cart.map(item => `
-                    <div class="flex justify-between text-sm py-1">
-                        <span>${item.name}</span>
-                        <span>${item.price}</span>
-                    </div>
-                `).join('');
+        // Advertisement Slider Logic
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const slides = document.querySelectorAll('.slider-item');
+        const dotsContainer = document.getElementById('slider-dots');
+        let currentSlide = 0;
+        let slideInterval;
 
-                receiptContent.innerHTML = `
-                    <div class="text-center p-6 bg-dark-card rounded-2xl shadow-xl border border-gray-800">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 text-green-500" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                        </svg>
-                        <h2 class="text-3xl font-bold gold-gradient-text mb-2">Order Confirmed!</h2>
-                        <p class="text-gray-400 mb-6">Your order has been placed successfully.</p>
-                        
-                        <div class="text-left bg-gray-900 p-4 rounded-lg">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-400">Order ID:</span>
-                                <span>#${orderNumber}</span>
-                            </div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-gray-400">Payment Method:</span>
-                                <span>${paymentMethod}</span>
-                            </div>
-                            <div class="flex justify-between mb-4">
-                                <span class="text-gray-400">Date:</span>
-                                <span>${paymentTime}</span>
-                            </div>
-                            <div class="border-t border-gray-700 pt-4">
-                                <h3 class="font-bold mb-2">Items:</h3>
-                                ${itemsHtml}
-                            </div>
-                        </div>
+        // Create dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
 
-                        <div class="flex justify-between items-center mt-6">
-                            <span class="text-lg font-bold text-gray-400">Grand Total:</span>
-                            <span class="text-3xl font-bold gold-gradient-text">₹${total.toLocaleString('en-IN')}</span>
-                        </div>
-                    </div>
-                `;
-                
-                closeModal(paymentModal);
-                receiptModal.classList.remove('hidden');
-                receiptModal.classList.add('flex');
-                
-                // Reset cart after order is placed
-                cart = [];
-                updateCartCounter();
-            };
+        const dots = document.querySelectorAll('.dot');
 
-            // Advertisement slider logic
-            const renderSlides = () => {
-                sliderContainer.innerHTML = advertisementData.map(ad => `
-                    <div class="flex-none w-full h-96 relative rounded-xl overflow-hidden">
-                        <img src="${ad.image}" alt="${ad.title}" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center text-center p-4">
-                            <div>
-                                <h2 class="text-4xl sm:text-6xl font-extrabold gold-gradient-text">${ad.title}</h2>
-                                <p class="mt-2 text-base sm:text-2xl text-gray-200">${ad.text}</p>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-            };
+        function showSlide(index) {
+            if (index >= slides.length) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = slides.length - 1;
+            } else {
+                currentSlide = index;
+            }
+            sliderWrapper.style.transform = `translateX(${-currentSlide * 100}%)`;
+            updateDots();
+        }
 
-            const updateSlider = () => {
-                const offset = -currentSlide * sliderContainer.offsetWidth;
-                sliderContainer.style.transform = `translateX(${offset}px)`;
-            };
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
 
-            const nextSlide = () => {
-                currentSlide = (currentSlide + 1) % advertisementData.length;
-                updateSlider();
-            };
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
 
-            const prevSlide = () => {
-                currentSlide = (currentSlide - 1 + advertisementData.length) % advertisementData.length;
-                updateSlider();
-            };
-
-            let sliderInterval;
-            const startSliderInterval = () => {
-                sliderInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
-            };
-
-            const stopSliderInterval = () => {
-                clearInterval(sliderInterval);
-            };
-
-            // Expose the functions to the global scope for event listeners in HTML
-            window.showProductDetails = showProductDetails;
-            window.removeFromCart = removeFromCart;
-
-            // Event Listeners
-            goldTab.addEventListener('click', () => switchTab('gold'));
-            silverTab.addEventListener('click', () => switchTab('silver'));
-            diamondTab.addEventListener('click', () => switchTab('diamond'));
-            closeProductModalBtn.addEventListener('click', () => closeModal(productModal));
-            closeCartModalBtn.addEventListener('click', () => closeModal(cartModal));
-            closePaymentModalBtn.addEventListener('click', () => closeModal(paymentModal));
-            closeUpiQrModalBtn.addEventListener('click', () => closeModal(upiQrModal));
-            closeReceiptModalBtn.addEventListener('click', () => closeModal(receiptModal));
-
-            // Checkout and payment flow
-            myCartLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                showCartDetails();
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+        
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
             });
-            cartIconButton.addEventListener('click', showCartDetails);
+        }
 
-            proceedToCheckoutBtn.addEventListener('click', () => {
-                closeModal(cartModal);
-                paymentModal.classList.remove('hidden');
-                paymentModal.classList.add('flex');
-            });
-
-            codBtn.addEventListener('click', () => showReceipt('Cash on Delivery'));
-            upiBtn.addEventListener('click', () => {
-                closeModal(paymentModal);
-                upiQrModal.classList.remove('hidden');
-                upiQrModal.classList.add('flex');
-            });
-            upiConfirmBtn.addEventListener('click', () => showReceipt('UPI Payment'));
-
-            prevSlideBtn.addEventListener('click', () => {
-                stopSliderInterval();
-                prevSlide();
-                startSliderInterval();
-            });
-            nextSlideBtn.addEventListener('click', () => {
-                stopSliderInterval();
+        function startInterval() {
+            slideInterval = setInterval(() => {
                 nextSlide();
-                startSliderInterval();
-            });
+            }, 5000); // Change slide every 5 seconds
+        }
 
-            // Initial render
-            window.onload = () => {
-                switchTab(currentTab);
-                updateCartCounter();
-                renderSlides();
-                updateSlider(); // Initial slide positioning
-                startSliderInterval();
-            };
-            window.onresize = () => updateSlider();
-        })();
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(0);
+            startInterval();
+        });
     </script>
 </body>
 </html>
