@@ -1,579 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SparkGem Jewels</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #FFD700 0%, #FFB6C1 100%);
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.4);
-            backdrop-filter: blur(5px);
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #fefefe;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            transform: translateY(-50px);
-            opacity: 0;
-            animation: fadeIn 0.3s forwards;
-        }
-        @keyframes fadeIn {
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        .search-input {
-            width: 0;
-            opacity: 0;
-            transition: all 0.3s ease-in-out;
-        }
-        .search-input.active {
-            width: 200px;
-            opacity: 1;
-        }
-        .slider-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            perspective: 1000px; /* Add perspective for 3D effect */
-        }
-        .slider-wrapper {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-        .slider-item {
-            min-width: 100%;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 400px;
-            text-align: center;
-            color: white;
-            position: relative;
-            transform-style: preserve-3d; /* Enable 3D transformations for the child elements */
-            transition: transform 0.6s;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-        .slider-item.flipped {
-            transform: rotateY(180deg);
-        }
-        .slider-content {
-            background-color: rgba(0, 0, 0, 0.4);
-            padding: 2rem;
-            border-radius: 0.75rem;
-            transform: translateZ(20px); /* Move content forward in 3D space */
-        }
-        .slider-nav button {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(0,0,0,0.5);
-            color: white;
-            padding: 1rem 0.75rem;
-            cursor: pointer;
-            border: none;
-            z-index: 10;
-        }
-        .slider-nav .prev {
-            left: 0;
-            border-top-right-radius: 0.75rem;
-            border-bottom-right-radius: 0.75rem;
-        }
-        .slider-nav .next {
-            right: 0;
-            border-top-left-radius: 0.75rem;
-            border-bottom-left-radius: 0.75rem;
-        }
-        .slider-dots {
-            position: absolute;
-            bottom: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 0.5rem;
-        }
-        .dot {
-            width: 10px;
-            height: 10px;
-            background-color: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        .dot.active {
-            background-color: #FFD700;
-        }
-        /* Shine animation for the logo */
-        .golden-glow-logo {
-            position: relative;
-            display: inline-block;
-            overflow: hidden;
-            color: #FFD700; /* Default gold color */
-            animation: bounceIn 2s ease-out; /* Add bounce effect */
-        }
-        .golden-glow-logo::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -75%;
-            width: 50%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: skewX(-20deg);
-            animation: shine 2s infinite;
-        }
-        @keyframes shine {
-            0% {
-                left: -75%;
-            }
-            100% {
-                left: 125%;
-            }
-        }
-        /* Bounce effect for the title (little movement) */
-        @keyframes bounceIn {
-            0% {
-                transform: scale(0.9);
-                opacity: 0;
-            }
-            50% {
-                transform: scale(1.05);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkGem Jewels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #FFD700 0%, #FFB6C1 100%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-50px);
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .search-input {
+            width: 0;
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+        .search-input.active {
+            width: 200px;
+            opacity: 1;
+        }
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            perspective: 1000px; /* Add perspective for 3D effect */
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-item {
+            min-width: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            text-align: center;
+            color: white;
+            position: relative;
+            transform-style: preserve-3d; /* Enable 3D transformations for the child elements */
+            transition: transform 0.6s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .slider-item.flipped {
+            transform: rotateY(180deg);
+        }
+        .slider-content {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            transform: translateZ(20px); /* Move content forward in 3D space */
+        }
+        .slider-nav button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            padding: 1rem 0.75rem;
+            cursor: pointer;
+            border: none;
+            z-index: 10;
+        }
+        .slider-nav .prev {
+            left: 0;
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        .slider-nav .next {
+            right: 0;
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot.active {
+            background-color: #FFD700;
+        }
+        /* Shine animation for the logo */
+        .golden-glow-logo {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            color: #FFD700; /* Default gold color */
+            animation: bounceIn 2s ease-out; /* Add bounce effect */
+        }
+        .golden-glow-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: skewX(-20deg);
+            animation: shine 2s infinite;
+        }
+        @keyframes shine {
+            0% {
+                left: -75%;
+            }
+            100% {
+                left: 125%;
+            }
+        }
+        /* Bounce effect for the title (little movement) */
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
 </head>
 <body class="text-gray-800">
 
-    <div id="messageModal" class="modal">
-        <div class="modal-content">
-            <p id="modalMessage" class="text-lg font-semibold mb-4"></p>
-            <button onclick="closeModal('messageModal')" class="px-6 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Close</button>
-        </div>
-    </div>
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage" class="text-lg font-semibold mb-4"></p>
+            <button onclick="closeModal('messageModal')" class="px-6 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Close</button>
+        </div>
+    </div>
 
-    <div id="userModal" class="modal">
-        <div class="modal-content text-left max-w-sm">
-            <h2 class="text-2xl font-bold mb-6 text-center">Sign In / Sign Up</h2>
-            <form id="userForm" class="space-y-4">
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
-                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
-                </div>
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                    <input type="password" id="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
-                </div>
-                <button type="submit" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Sign In</button>
-            </form>
-            <p class="mt-4 text-center text-sm text-gray-500">
-                Don't have an account? <a href="#" id="signup-link" class="text-yellow-600 font-bold hover:underline">Sign Up</a>
-            </p>
-        </div>
-    </div>
+    <div id="userModal" class="modal">
+        <div class="modal-content text-left max-w-sm">
+            <h2 class="text-2xl font-bold mb-6 text-center">Sign In / Sign Up</h2>
+            <form id="userForm" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring focus:ring-yellow-200 focus:ring-opacity-50 px-3 py-2">
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">Sign In</button>
+            </form>
+            <p class="mt-4 text-center text-sm text-gray-500">
+                Don't have an account? <a href="#" id="signup-link" class="text-yellow-600 font-bold hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
 
-    <div id="checkoutModal" class="modal">
-        <div class="modal-content text-left max-w-lg">
-            <h2 class="text-2xl font-bold mb-4 text-center">Checkout</h2>
-            <div id="checkout-product-details" class="bg-gray-100 p-4 rounded-lg mb-6">
-                </div>
-            <div class="space-y-4">
-                <button onclick="simulatePayment('Cash on Delivery')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors flex items-center justify-center">
-                    <i class="fas fa-money-bill-wave mr-2"></i> Cash on Delivery
-                </button>
-                <button onclick="simulatePayment('UPI')" class="w-full px-6 py-3 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition-colors flex items-center justify-center">
-                    <i class="fas fa-mobile-alt mr-2"></i> UPI Payment
-                </button>
-            </div>
-            <button onclick="closeModal('checkoutModal')" class="w-full mt-4 text-sm font-medium text-gray-500 hover:text-gray-700">Cancel</button>
-        </div>
-    </div>
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content text-left max-w-lg">
+            <h2 class="text-2xl font-bold mb-4 text-center">Checkout</h2>
+            <div id="checkout-product-details" class="bg-gray-100 p-4 rounded-lg mb-6">
+                </div>
+            <div class="space-y-4">
+                <button onclick="simulatePayment('Cash on Delivery')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors flex items-center justify-center">
+                    <i class="fas fa-money-bill-wave mr-2"></i> Cash on Delivery
+                </button>
+                <button onclick="simulatePayment('UPI')" class="w-full px-6 py-3 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <i class="fas fa-mobile-alt mr-2"></i> UPI Payment
+                </button>
+            </div>
+            <button onclick="closeModal('checkoutModal')" class="w-full mt-4 text-sm font-medium text-gray-500 hover:text-gray-700">Cancel</button>
+        </div>
+    </div>
 
-    <div id="receiptModal" class="modal">
-        <div class="modal-content text-left max-w-lg">
-            <h2 class="text-2xl font-bold mb-4 text-center text-green-600">Payment Successful!</h2>
-            <div id="receipt-details" class="bg-gray-100 p-6 rounded-lg mb-6">
-                </div>
-            <button onclick="closeModal('receiptModal')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">
-                Done
-            </button>
-        </div>
-    </div>
+    <div id="receiptModal" class="modal">
+        <div class="modal-content text-left max-w-lg">
+            <h2 class="text-2xl font-bold mb-4 text-center text-green-600">Payment Successful!</h2>
+            <div id="receipt-details" class="bg-gray-100 p-6 rounded-lg mb-6">
+                </div>
+            <button onclick="closeModal('receiptModal')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">
+                Done
+            </button>
+        </div>
+    </div>
 
-    <header class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg shadow-sm sticky top-0 z-50 py-6">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <a href="#" class="text-4xl font-bold tracking-wide text-gray-900 golden-glow-logo">
-                SparkGem
-            </a>
-            
-            <div class="flex items-center space-x-6">
-                <nav>
-                    <ul class="flex space-x-6 items-center">
-                        <li><a href="#collections" class="text-base font-medium hover:text-yellow-600 transition-colors">Collections</a></li>
-                        <li><a href="#about" class="text-base font-medium hover:text-yellow-600 transition-colors">About Us</a></li>
-                        <li><a href="#contact" class="text-base font-medium hover:text-yellow-600 transition-colors">Contact</a></li>
-                    </ul>
-                </nav>
-                <div class="flex items-center space-x-2">
-                    <input type="text" id="search-input" class="search-input rounded-full border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-200 px-4 py-2 text-sm" placeholder="Search for jewels...">
-                    <button id="search-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-search"></i></button>
-                    <button id="user-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-user"></i></button>
-                    <button id="cart-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-shopping-cart"></i></button>
-                </div>
-            </div>
-        </div>
-    </header>
+    <header class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg shadow-sm sticky top-0 z-50 py-6">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-4xl font-bold tracking-wide text-gray-900 golden-glow-logo">
+                SparkGem
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <nav>
+                    <ul class="flex space-x-6 items-center">
+                        <li><a href="#home" class="text-base font-medium hover:text-yellow-600 transition-colors">Home</a></li>
+                        <li><a href="#collections" class="text-base font-medium hover:text-yellow-600 transition-colors">Collections</a></li>
+                        <li><a href="#about" class="text-base font-medium hover:text-yellow-600 transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="text-base font-medium hover:text-yellow-600 transition-colors">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="search-input" class="search-input rounded-full border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-200 px-4 py-2 text-sm" placeholder="Search for jewels...">
+                    <button id="search-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-search"></i></button>
+                    <button id="user-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-user"></i></button>
+                    <button id="cart-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-shopping-cart"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
 
-    <main class="container mx-auto px-4 py-8">
+    <main class="container mx-auto px-4 py-8">
 
-        <section class="text-center py-20 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30">
-            <h1 class="text-5xl font-bold text-gray-900 mb-4">Crafted With Perfection</h1>
-            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-                Discover our exquisite collection of handcrafted jewelry, designed to add a touch of timeless elegance to every moment.
-            </p>
-            <a href="#collections" class="px-8 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-lg hover:bg-yellow-600 transition-colors transform hover:scale-105">
-                Explore The Collection
-            </a>
-        </section>
+        <section id="home" class="text-center py-20 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">Crafted With Perfection</h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Discover our exquisite collection of handcrafted jewelry, designed to add a touch of timeless elegance to every moment.
+            </p>
+            <a href="#collections" class="px-8 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-lg hover:bg-yellow-600 transition-colors transform hover:scale-105">
+                Explore The Collection
+            </a>
+        </section>
 
-        <section class="my-10">
-            <div class="slider-container">
-                <div class="slider-wrapper" id="slider-wrapper">
-                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/FFD700/FFF?text=Limited+Time+Offer+-+20%25+OFF')">
-                        <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg">Sparkling Summer Sale!</h2>
-                            <p class="text-lg mt-2 drop-shadow-md">Get **20% OFF** on all diamond necklaces.</p>
-                        </div>
-                    </div>
-                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/E8D293/333?text=Special+Discount+-+Shop+Now')">
-                        <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg">Celebrate With Gold</h2>
-                            <p class="text-lg mt-2 drop-shadow-md">Enjoy **15% OFF** on our entire gold collection.</p>
-                        </div>
-                    </div>
-                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/F1C376/333?text=Free+Earrings+on+Purchase')">
-                        <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg">Complimentary Earrings</h2>
-                            <p class="text-lg mt-2 drop-shadow-md">Get a **FREE** pair of pearl earrings on purchases above ₹50,000.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="slider-nav">
-                    <button class="prev" onclick="prevSlide()">&#10094;</button>
-                    <button class="next" onclick="nextSlide()">&#10095;</button>
-                </div>
-                <div class="slider-dots" id="slider-dots">
-                    </div>
-            </div>
-        </section>
+        <section class="my-10">
+            <div class="slider-container">
+                <div class="slider-wrapper" id="slider-wrapper">
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/FFD700/FFF?text=Limited+Time+Offer+-+20%25+OFF')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Sparkling Summer Sale!</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Get **20% OFF** on all diamond necklaces.</p>
+                        </div>
+                    </div>
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/E8D293/333?text=Special+Discount+-+Shop+Now')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Celebrate With Gold</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Enjoy **15% OFF** on our entire gold collection.</p>
+                        </div>
+                    </div>
+                    <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/F1C376/333?text=Free+Earrings+on+Purchase')">
+                        <div class="slider-content">
+                            <h2 class="text-4xl font-bold drop-shadow-lg">Complimentary Earrings</h2>
+                            <p class="text-lg mt-2 drop-shadow-md">Get a **FREE** pair of pearl earrings on purchases above ₹50,000.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <button class="prev" onclick="prevSlide()">&#10094;</button>
+                    <button class="next" onclick="nextSlide()">&#10095;</button>
+                </div>
+                <div class="slider-dots" id="slider-dots">
+                    </div>
+            </div>
+        </section>
 
-        <section id="about" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">About SparkGem</h2>
-            <div class="text-center max-w-4xl mx-auto space-y-4 text-gray-700">
-                <p>Welcome to **SparkGem Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
-                <p>Our journey began with a simple mission: to create breathtaking jewelry that combines traditional craftsmanship with modern design. Each piece is meticulously handcrafted by skilled artisans who pour their heart and soul into every detail. We use only the finest ethically sourced materials, from stunning **diamonds** and **precious gemstones** to high-quality **gold** and **silver**, ensuring every creation is a masterpiece of enduring beauty.</p>
-                <p>We are dedicated to providing our customers with an unforgettable experience, offering a collection that is as diverse and beautiful as the people who wear it. Whether you are celebrating a special occasion or simply treating yourself, SparkGem Jewels is here to help you shine.</p>
-            </div>
-        </section>
+        <section id="about" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">About SparkGem</h2>
+            <div class="text-center max-w-4xl mx-auto space-y-4 text-gray-700">
+                <p>Welcome to **SparkGem Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
+                <p>Our journey began with a simple mission: to create breathtaking jewelry that combines traditional craftsmanship with modern design. Each piece is meticulously handcrafted by skilled artisans who pour their heart and soul into every detail. We use only the finest ethically sourced materials, from stunning **diamonds** and **precious gemstones** to high-quality **gold** and **silver**, ensuring every creation is a masterpiece of enduring beauty.</p>
+                <p>We are dedicated to providing our customers with an unforgettable experience, offering a collection that is as diverse and beautiful as the people who wear it. Whether you are celebrating a special occasion or simply treating yourself, SparkGem Jewels is here to help you shine.</p>
+            </div>
+        </section>
 
-        <section id="collections" class="py-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-10">Our Collections</h2>
-            <div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring" alt="Diamond Ring" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Eternal Diamond Ring</h3>
-                    <p class="text-gray-600 text-sm">A symbol of timeless love.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,25,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Eternal Diamond Ring" data-price="125000" data-image="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace" alt="Gold Necklace" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Serene Gold Necklace</h3>
-                    <p class="text-gray-600 text-sm">Elegant and gracefully simple.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹70,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Serene Gold Necklace" data-price="70000" data-image="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings" alt="Pearl Earrings" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Luminous Pearl Earrings</h3>
-                    <p class="text-gray-600 text-sm">A classic for any occasion.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹35,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Luminous Pearl Earrings" data-price="35000" data-image="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet" alt="Silver Bracelet" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Mystic Silver Bracelet</h3>
-                    <p class="text-gray-600 text-sm">Intricate design, modern feel.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹24,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Mystic Silver Bracelet" data-price="24000" data-image="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Emerald+Pendant" alt="Emerald Pendant" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Radiant Emerald Pendant</h3>
-                    <p class="text-gray-600 text-sm">A splash of vibrant color.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,50,000</p>
-                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs" alt="Ruby Studs" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Fiery Ruby Studs</h3>
-                    <p class="text-gray-600 text-sm">Bold and beautiful.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹54,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Fiery Ruby Studs" data-price="54000" data-image="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet" alt="Rose Gold Bracelet" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Delicate Rose Bracelet</h3>
-                    <p class="text-gray-600 text-sm">Feminine and enchanting.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹48,000</p>
-                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Delicate Rose Bracelet" data-price="48000" data-image="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet">Add to Cart</button>
-                </div>
-                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://placehold.co/400x400/E8D293/333?text=Sapphire+Necklace" alt="Sapphire Necklace" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900">Deep Sapphire Necklace</h3>
-                    <p class="text-gray-600 text-sm">A stunning deep blue hue.</p>
-                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,75,000</p>
-                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
-                </div>
-            </div>
-        </section>
+        <section id="collections" class="py-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-10">Our Collections</h2>
+            <div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring" alt="Diamond Ring" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Eternal Diamond Ring</h3>
+                    <p class="text-gray-600 text-sm">A symbol of timeless love.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,25,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Eternal Diamond Ring" data-price="125000" data-image="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace" alt="Gold Necklace" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Serene Gold Necklace</h3>
+                    <p class="text-gray-600 text-sm">Elegant and gracefully simple.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹70,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Serene Gold Necklace" data-price="70000" data-image="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings" alt="Pearl Earrings" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Luminous Pearl Earrings</h3>
+                    <p class="text-gray-600 text-sm">A classic for any occasion.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹35,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Luminous Pearl Earrings" data-price="35000" data-image="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet" alt="Silver Bracelet" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Mystic Silver Bracelet</h3>
+                    <p class="text-gray-600 text-sm">Intricate design, modern feel.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹24,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Mystic Silver Bracelet" data-price="24000" data-image="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/FFC947/ffffff?text=Emerald+Pendant" alt="Emerald Pendant" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Radiant Emerald Pendant</h3>
+                    <p class="text-gray-600 text-sm">A splash of vibrant color.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,50,000</p>
+                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs" alt="Ruby Studs" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Fiery Ruby Studs</h3>
+                    <p class="text-gray-600 text-sm">Bold and beautiful.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹54,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Fiery Ruby Studs" data-price="54000" data-image="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet" alt="Rose Gold Bracelet" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Delicate Rose Bracelet</h3>
+                    <p class="text-gray-600 text-sm">Feminine and enchanting.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹48,000</p>
+                    <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Delicate Rose Bracelet" data-price="48000" data-image="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet">Add to Cart</button>
+                </div>
+                <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/400x400/E8D293/333?text=Sapphire+Necklace" alt="Sapphire Necklace" class="w-full h-auto rounded-xl mb-4">
+                    <h3 class="product-name font-semibold text-lg text-gray-900">Deep Sapphire Necklace</h3>
+                    <p class="text-gray-600 text-sm">A stunning deep blue hue.</p>
+                    <p class="font-bold text-lg mt-2 text-yellow-600">₹1,75,000</p>
+                    <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
+                </div>
+            </div>
+        </section>
 
-        <section id="contact" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">Contact Us</h2>
-            <div class="text-center max-w-2xl mx-auto space-y-4 text-gray-700">
-                <p>We would love to hear from you. Whether you have a question about our products, need assistance with a custom order, or just want to share your experience, our team is here to help.</p>
-                <div class="space-y-2 mt-6">
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-envelope text-yellow-600 text-xl"></i>
-                        <span class="text-lg">info@sparkgemjewels.com</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-phone-alt text-yellow-600 text-xl"></i>
-                        <span class="text-lg">+91 98765 43210</span>
-                    </div>
-                    <div class="flex items-center justify-center space-x-2">
-                        <i class="fas fa-map-marker-alt text-yellow-600 text-xl"></i>
-                        <span class="text-lg">123 Jewel Street, Mumbai, India</span>
-                    </div>
-                </div>
-                <p class="mt-6">Feel free to reach out to us during our business hours, Monday to Saturday, from 10 AM to 7 PM.</p>
-            </div>
-        </section>
+        <section id="contact" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">Contact Us</h2>
+            <div class="text-center max-w-2xl mx-auto space-y-4 text-gray-700">
+                <p>We would love to hear from you. Whether you have a question about our products, need assistance with a custom order, or just want to share your experience, our team is here to help.</p>
+                <div class="space-y-2 mt-6">
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-envelope text-yellow-600 text-xl"></i>
+                        <span class="text-lg">info@sparkgemjewels.com</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-phone-alt text-yellow-600 text-xl"></i>
+                        <span class="text-lg">+91 98765 43210</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-map-marker-alt text-yellow-600 text-xl"></i>
+                        <span class="text-lg">123 Jewel Street, Mumbai, India</span>
+                    </div>
+                </div>
+                <p class="mt-6">Feel free to reach out to us during our business hours, Monday to Saturday, from 10 AM to 7 PM.</p>
+            </div>
+        </section>
 
-    </main>
+    </main>
 
-    <footer class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg mt-10">
-        <div class="container mx-auto px-4 py-8 text-center text-gray-600">
-            <p>&copy; 2024 SparkGem Jewels. All rights reserved.</p>
-        </div>
-    </footer>
+    <footer class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg mt-10">
+        <div class="container mx-auto px-4 py-8 text-center text-gray-600">
+            <p>&copy; 2024 SparkGem Jewels. All rights reserved.</p>
+        </div>
+    </footer>
 
-    <script>
-        // Custom message box function
-        function showModal(modalId, message = '') {
-            const modal = document.getElementById(modalId);
-            if (message) {
-                const modalMessage = document.getElementById('modalMessage');
-                modalMessage.textContent = message;
-            }
-            modal.style.display = 'flex';
-        }
+    <script>
+        // Custom message box function
+        function showModal(modalId, message = '') {
+            const modal = document.getElementById(modalId);
+            if (message) {
+                const modalMessage = document.getElementById('modalMessage');
+                modalMessage.textContent = message;
+            }
+            modal.style.display = 'flex';
+        }
 
-        // Function to close any modal by its ID
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            modal.style.display = 'none';
-        }
+        // Function to close any modal by its ID
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+        }
 
-        // Add to Cart button functionality - now only on selected products
-        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const productName = e.target.dataset.name;
-                const productPrice = e.target.dataset.price;
-                const productImage = e.target.dataset.image;
+        // Add to Cart button functionality - now only on selected products
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productName = e.target.dataset.name;
+                const productPrice = e.target.dataset.price;
+                const productImage = e.target.dataset.image;
 
-                const checkoutDetails = document.getElementById('checkout-product-details');
-                checkoutDetails.innerHTML = `
-                    <div class="flex items-center space-x-4 mb-4">
-                        <img src="${productImage}" alt="${productName}" class="w-24 h-24 rounded-lg">
-                        <div>
-                            <p class="font-bold text-lg">${productName}</p>
-                            <p class="text-sm text-gray-600">Price: ₹${productPrice}</p>
-                        </div>
-                    </div>
-                    <p class="text-xl font-bold text-center">Total: <span class="text-yellow-600">₹${productPrice}</span></p>
-                `;
+                const checkoutDetails = document.getElementById('checkout-product-details');
+                checkoutDetails.innerHTML = `
+                    <div class="flex items-center space-x-4 mb-4">
+                        <img src="${productImage}" alt="${productName}" class="w-24 h-24 rounded-lg">
+                        <div>
+                            <p class="font-bold text-lg">${productName}</p>
+                            <p class="text-sm text-gray-600">Price: ₹${productPrice}</p>
+                        </div>
+                    </div>
+                    <p class="text-xl font-bold text-center">Total: <span class="text-yellow-600">₹${productPrice}</span></p>
+                `;
 
-                showModal('checkoutModal');
-            });
-        });
-        
-        // Search functionality
-        const searchInput = document.getElementById('search-input');
-        const searchBtn = document.getElementById('search-btn');
-        const productContainer = document.getElementById('product-container');
-        const productCards = document.querySelectorAll('.product-card');
+                showModal('checkoutModal');
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const productContainer = document.getElementById('product-container');
+        const productCards = document.querySelectorAll('.product-card');
 
-        searchBtn.addEventListener('click', () => {
-            searchInput.classList.toggle('active');
-            searchInput.focus();
-        });
+        searchBtn.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            searchInput.focus();
+        });
 
-        searchInput.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            productCards.forEach(card => {
-                const productName = card.querySelector('.product-name').textContent.toLowerCase();
-                if (productName.includes(searchTerm)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            productCards.forEach(card => {
+                const productName = card.querySelector('.product-name').textContent.toLowerCase();
+                if (productName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
 
-        // User profile and sign-in functionality
-        document.getElementById('user-btn').addEventListener('click', () => {
-            showModal('userModal');
-        });
+        // User profile and sign-in functionality
+        document.getElementById('user-btn').addEventListener('click', () => {
+            showModal('userModal');
+        });
 
-        document.getElementById('userForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            // Simple validation
-            if (email) {
-                closeModal('userModal');
-                showModal('messageModal', `Success! Signed in as ${email}.`);
-            } else {
-                showModal('messageModal', 'Please enter a valid email address.');
-            }
-        });
+        document.getElementById('userForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            // Simple validation
+            if (email) {
+                closeModal('userModal');
+                showModal('messageModal', `Success! Signed in as ${email}.`);
+            } else {
+                showModal('messageModal', 'Please enter a valid email address.');
+            }
+        });
 
-        document.getElementById('signup-link').addEventListener('click', (e) => {
-            e.preventDefault();
-            showModal('messageModal', 'Sign Up functionality is under development.');
-        });
-        
-        // Function to simulate payment
-        function simulatePayment(paymentMethod) {
-            closeModal('checkoutModal');
+        document.getElementById('signup-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal('messageModal', 'Sign Up functionality is under development.');
+        });
+        
+        // Function to simulate payment
+        function simulatePayment(paymentMethod) {
+            closeModal('checkoutModal');
 
-            const checkoutDetails = document.getElementById('checkout-product-details').innerHTML;
-            const receiptDetails = document.getElementById('receipt-details');
-            
-            receiptDetails.innerHTML = `
-                ${checkoutDetails}
-                <div class="mt-4 border-t pt-4 text-sm text-gray-700">
-                    <p><strong>Payment Method:</strong> ${paymentMethod}</p>
-                    <p><strong>Order ID:</strong> #${Math.floor(Math.random() * 1000000)}</p>
-                    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
-                </div>
-            `;
-            
-            showModal('receiptModal');
-        }
+            const checkoutDetails = document.getElementById('checkout-product-details').innerHTML;
+            const receiptDetails = document.getElementById('receipt-details');
+            
+            receiptDetails.innerHTML = `
+                ${checkoutDetails}
+                <div class="mt-4 border-t pt-4 text-sm text-gray-700">
+                    <p><strong>Payment Method:</strong> ${paymentMethod}</p>
+                    <p><strong>Order ID:</strong> #${Math.floor(Math.random() * 1000000)}</p>
+                    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                </div>
+            `;
+            
+            showModal('receiptModal');
+        }
 
-        // Advertisement Slider Logic
-        const sliderWrapper = document.getElementById('slider-wrapper');
-        const slides = document.querySelectorAll('.slider-item');
-        const dotsContainer = document.getElementById('slider-dots');
-        let currentSlide = 0;
-        let slideInterval;
+        // Advertisement Slider Logic
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const slides = document.querySelectorAll('.slider-item');
+        const dotsContainer = document.getElementById('slider-dots');
+        let currentSlide = 0;
+        let slideInterval;
 
-        // Create dots
-        slides.forEach((slide, index) => {
-            const dot = document.createElement('div');
-            dot.classList.add('dot');
-            dot.addEventListener('click', () => goToSlide(index));
-            dotsContainer.appendChild(dot);
-        });
+        // Create dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
 
-        const dots = document.querySelectorAll('.dot');
+        const dots = document.querySelectorAll('.dot');
 
-        function showSlide(index) {
-            // Add a short delay to allow the flip animation to complete before the next slide appears
-            setTimeout(() => {
-                if (index >= slides.length) {
-                    currentSlide = 0;
-                } else if (index < 0) {
-                    currentSlide = slides.length - 1;
-                } else {
-                    currentSlide = index;
-                }
-                sliderWrapper.style.transform = `translateX(${-currentSlide * 100}%)`;
-                updateDots();
-            }, 600); // This delay should match the transition duration
-            
-            // Add and remove flip class for the current slide
-            slides.forEach(slide => slide.classList.remove('flipped'));
-            slides[currentSlide].classList.add('flipped');
-        }
+        function showSlide(index) {
+            // Add a short delay to allow the flip animation to complete before the next slide appears
+            setTimeout(() => {
+                if (index >= slides.length) {
+                    currentSlide = 0;
+                } else if (index < 0) {
+                    currentSlide = slides.length - 1;
+                } else {
+                    currentSlide = index;
+                }
+                sliderWrapper.style.transform = `translateX(${-currentSlide * 100}%)`;
+                updateDots();
+            }, 600); // This delay should match the transition duration
+            
+            // Add and remove flip class for the current slide
+            slides.forEach(slide => slide.classList.remove('flipped'));
+            slides[currentSlide].classList.add('flipped');
+        }
 
-        function nextSlide() {
-            showSlide(currentSlide + 1);
-        }
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
 
-        function prevSlide() {
-            showSlide(currentSlide - 1);
-        }
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
 
-        function goToSlide(index) {
-            showSlide(index);
-            resetInterval();
-        }
-        
-        function updateDots() {
-            dots.forEach((dot, index) => {
-                if (index === currentSlide) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-        }
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+        
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
 
-        function startInterval() {
-            slideInterval = setInterval(() => {
-                nextSlide();
-            }, 5000); // Change slide every 5 seconds
-        }
+        function startInterval() {
+            slideInterval = setInterval(() => {
+                nextSlide();
+            }, 5000); // Change slide every 5 seconds
+        }
 
-        function resetInterval() {
-            clearInterval(slideInterval);
-            startInterval();
-        }
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            showSlide(0);
-            startInterval();
-        });
-    </script>
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(0);
+            startInterval();
+        });
+    </script>
 </body>
 </html>
