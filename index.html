@@ -126,7 +126,7 @@
             display: inline-block;
             overflow: hidden;
             color: #FFD700; /* Default gold color */
-            animation: bounceIn 2s ease-out; /* Add bounce animation */
+            animation: bounceIn 2s ease-out; /* Add bounce effect */
         }
         .golden-glow-logo::before {
             content: '';
@@ -148,27 +148,33 @@
             }
         }
 
-        /* Bounce animation for the title */
-        @keyframes bounceIn {
-            0% {
-                transform: translateY(-20px);
-                opacity: 0;
+        /* Glow animation for headings and subheadings */
+        .glow-animation {
+            animation: text-glow 1.5s infinite alternate;
+        }
+
+        @keyframes text-glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #FFD700, 0 0 15px #FFD700, 0 0 20px #FFD700;
             }
-            60% {
-                transform: translateY(10px);
-                opacity: 1;
-            }
-            80% {
-                transform: translateY(-5px);
-            }
-            100% {
-                transform: translateY(0);
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #FFD700, 0 0 30px #FFD700, 0 0 40px #FFD700;
             }
         }
 
-        /* Glow effect for headings */
-        .glow-heading {
-            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 0 0 15px rgba(255, 215, 0, 0.4);
+        /* Bounce effect for the title (little movement) */
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
         }
     </style>
 </head>
@@ -183,7 +189,7 @@
 
     <div id="userModal" class="modal">
         <div class="modal-content text-left max-w-sm">
-            <h2 class="text-2xl font-bold mb-6 text-center glow-heading">Sign In / Sign Up</h2>
+            <h2 class="text-2xl font-bold mb-6 text-center">Sign In / Sign Up</h2>
             <form id="userForm" class="space-y-4">
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
@@ -203,7 +209,7 @@
 
     <div id="checkoutModal" class="modal">
         <div class="modal-content text-left max-w-lg">
-            <h2 class="text-2xl font-bold mb-4 text-center glow-heading">Checkout</h2>
+            <h2 class="text-2xl font-bold mb-4 text-center">Checkout</h2>
             <div id="checkout-product-details" class="bg-gray-100 p-4 rounded-lg mb-6">
                 </div>
             <div class="space-y-4">
@@ -220,7 +226,7 @@
 
     <div id="receiptModal" class="modal">
         <div class="modal-content text-left max-w-lg">
-            <h2 class="text-2xl font-bold mb-4 text-center text-green-600 glow-heading">Payment Successful!</h2>
+            <h2 class="text-2xl font-bold mb-4 text-center text-green-600">Payment Successful!</h2>
             <div id="receipt-details" class="bg-gray-100 p-6 rounded-lg mb-6">
                 </div>
             <button onclick="closeModal('receiptModal')" class="w-full px-6 py-3 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors">
@@ -255,7 +261,7 @@
     <main class="container mx-auto px-4 py-8">
 
         <section class="text-center py-20 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30">
-            <h1 class="text-5xl font-bold text-gray-900 mb-4 glow-heading">Crafted With Perfection</h1>
+            <h1 class="text-5xl font-bold text-gray-900 mb-4 glow-animation">Crafted With Perfection</h1>
             <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
                 Discover our exquisite collection of handcrafted jewelry, designed to add a touch of timeless elegance to every moment.
             </p>
@@ -269,19 +275,19 @@
                 <div class="slider-wrapper" id="slider-wrapper">
                     <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/FFD700/FFF?text=Limited+Time+Offer+-+20%25+OFF')">
                         <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg glow-heading">Sparkling Summer Sale!</h2>
+                            <h2 class="text-4xl font-bold drop-shadow-lg glow-animation">Sparkling Summer Sale!</h2>
                             <p class="text-lg mt-2 drop-shadow-md">Get **20% OFF** on all diamond necklaces.</p>
                         </div>
                     </div>
                     <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/E8D293/333?text=Special+Discount+-+Shop+Now')">
                         <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg glow-heading">Celebrate With Gold</h2>
+                            <h2 class="text-4xl font-bold drop-shadow-lg glow-animation">Celebrate With Gold</h2>
                             <p class="text-lg mt-2 drop-shadow-md">Enjoy **15% OFF** on our entire gold collection.</p>
                         </div>
                     </div>
                     <div class="slider-item" style="background-image: url('https://placehold.co/1200x400/F1C376/333?text=Free+Earrings+on+Purchase')">
                         <div class="slider-content">
-                            <h2 class="text-4xl font-bold drop-shadow-lg glow-heading">Complimentary Earrings</h2>
+                            <h2 class="text-4xl font-bold drop-shadow-lg glow-animation">Complimentary Earrings</h2>
                             <p class="text-lg mt-2 drop-shadow-md">Get a **FREE** pair of pearl earrings on purchases above ₹50,000.</p>
                         </div>
                     </div>
@@ -296,7 +302,7 @@
         </section>
 
         <section id="about" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8 glow-heading">About Golden Glow</h2>
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8 glow-animation">About Golden Glow</h2>
             <div class="text-center max-w-4xl mx-auto space-y-4 text-gray-700">
                 <p>Welcome to **Golden Glow Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
                 <p>Our journey began with a simple mission: to create breathtaking jewelry that combines traditional craftsmanship with modern design. Each piece is meticulously handcrafted by skilled artisans who pour their heart and soul into every detail. We use only the finest ethically sourced materials, from stunning **diamonds** and **precious gemstones** to high-quality **gold** and **silver**, ensuring every creation is a masterpiece of enduring beauty.</p>
@@ -305,60 +311,60 @@
         </section>
 
         <section id="collections" class="py-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-10 glow-heading">Our Collections</h2>
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-10 glow-animation">Our Collections</h2>
             <div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring" alt="Diamond Ring" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Eternal Diamond Ring</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Eternal Diamond Ring</h3>
                     <p class="text-gray-600 text-sm">A symbol of timeless love.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹1,25,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Eternal Diamond Ring" data-price="125000" data-image="https://placehold.co/400x400/FFC947/ffffff?text=Diamond+Ring">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace" alt="Gold Necklace" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Serene Gold Necklace</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Serene Gold Necklace</h3>
                     <p class="text-gray-600 text-sm">Elegant and gracefully simple.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹70,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Serene Gold Necklace" data-price="70000" data-image="https://placehold.co/400x400/E8D293/333?text=Gold+Necklace">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings" alt="Pearl Earrings" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Luminous Pearl Earrings</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Luminous Pearl Earrings</h3>
                     <p class="text-gray-600 text-sm">A classic for any occasion.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹35,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Luminous Pearl Earrings" data-price="35000" data-image="https://placehold.co/400x400/F1C376/333?text=Pearl+Earrings">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet" alt="Silver Bracelet" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Mystic Silver Bracelet</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Mystic Silver Bracelet</h3>
                     <p class="text-gray-600 text-sm">Intricate design, modern feel.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹24,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Mystic Silver Bracelet" data-price="24000" data-image="https://placehold.co/400x400/E2BF53/333?text=Silver+Bracelet">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/FFC947/ffffff?text=Emerald+Pendant" alt="Emerald Pendant" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Radiant Emerald Pendant</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Radiant Emerald Pendant</h3>
                     <p class="text-gray-600 text-sm">A splash of vibrant color.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹1,50,000</p>
                     <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs" alt="Ruby Studs" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Fiery Ruby Studs</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Fiery Ruby Studs</h3>
                     <p class="text-gray-600 text-sm">Bold and beautiful.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹54,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Fiery Ruby Studs" data-price="54000" data-image="https://placehold.co/400x400/F1C376/333?text=Ruby+Studs">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet" alt="Rose Gold Bracelet" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Delicate Rose Bracelet</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Delicate Rose Bracelet</h3>
                     <p class="text-gray-600 text-sm">Feminine and enchanting.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹48,000</p>
                     <button class="add-to-cart-btn mt-4 w-full px-4 py-2 bg-yellow-500 text-white font-bold rounded-full shadow-md hover:bg-yellow-600 transition-colors" data-name="Delicate Rose Bracelet" data-price="48000" data-image="https://placehold.co/400x400/E2BF53/333?text=Rose+Gold+Bracelet">Add to Cart</button>
                 </div>
                 <div class="product-card bg-white bg-opacity-70 p-6 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
                     <img src="https://placehold.co/400x400/E8D293/333?text=Sapphire+Necklace" alt="Sapphire Necklace" class="w-full h-auto rounded-xl mb-4">
-                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-heading">Deep Sapphire Necklace</h3>
+                    <h3 class="product-name font-semibold text-lg text-gray-900 glow-animation">Deep Sapphire Necklace</h3>
                     <p class="text-gray-600 text-sm">A stunning deep blue hue.</p>
                     <p class="font-bold text-lg mt-2 text-yellow-600">₹1,75,000</p>
                     <button class="mt-4 w-full px-4 py-2 bg-gray-400 text-white font-bold rounded-full shadow-md cursor-not-allowed" disabled>Sold Out</button>
@@ -367,7 +373,7 @@
         </section>
 
         <section id="contact" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8 glow-heading">Contact Us</h2>
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8 glow-animation">Contact Us</h2>
             <div class="text-center max-w-2xl mx-auto space-y-4 text-gray-700">
                 <p>We would love to hear from you. Whether you have a question about our products, need assistance with a custom order, or just want to share your experience, our team is here to help.</p>
                 <div class="space-y-2 mt-6">
