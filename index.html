@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SparkGem Jewels</title>
+    <title>Golden Glow Jewels</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,7 +58,6 @@
             overflow: hidden;
             border-radius: 1.5rem;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            perspective: 1000px; /* Add perspective for 3D effect */
         }
         .slider-wrapper {
             display: flex;
@@ -75,18 +74,11 @@
             text-align: center;
             color: white;
             position: relative;
-            transform-style: preserve-3d; /* Enable 3D transformations for the child elements */
-            transition: transform 0.6s;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-        .slider-item.flipped {
-            transform: rotateY(180deg);
         }
         .slider-content {
             background-color: rgba(0, 0, 0, 0.4);
             padding: 2rem;
             border-radius: 0.75rem;
-            transform: translateZ(20px); /* Move content forward in 3D space */
         }
         .slider-nav button {
             position: absolute;
@@ -229,25 +221,25 @@
     </div>
 
     <header class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg shadow-sm sticky top-0 z-50 py-6">
-        <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex-grow flex justify-center sm:justify-start mb-4 sm:mb-0">
+                <a href="#" class="text-4xl font-bold tracking-wide text-gray-900 golden-glow-logo">
+                    Golden Glow
+                </a>
+            </div>
             <nav class="flex items-center space-x-6">
                 <ul class="flex space-x-6 items-center">
                     <li><a href="#collections" class="text-base font-medium hover:text-yellow-600 transition-colors">Collections</a></li>
                     <li><a href="#about" class="text-base font-medium hover:text-yellow-600 transition-colors">About Us</a></li>
                     <li><a href="#contact" class="text-base font-medium hover:text-yellow-600 transition-colors">Contact</a></li>
                 </ul>
-            </nav>
-            
-            <a href="#" class="text-4xl font-bold tracking-wide text-gray-900 golden-glow-logo">
-                SparkGem
-            </a>
-
-            <div class="flex items-center space-x-2">
-                <input type="text" id="search-input" class="search-input rounded-full border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-200 px-4 py-2 text-sm" placeholder="Search for jewels...">
-                <button id="search-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-search"></i></button>
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="search-input" class="search-input rounded-full border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-200 px-4 py-2 text-sm" placeholder="Search for jewels...">
+                    <button id="search-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-search"></i></button>
+                </div>
                 <button id="user-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-user"></i></button>
                 <button id="cart-btn" class="text-gray-600 hover:text-yellow-600 transition-colors"><i class="fas fa-shopping-cart"></i></button>
-            </div>
+            </nav>
         </div>
     </header>
 
@@ -295,11 +287,11 @@
         </section>
 
         <section id="about" class="py-12 bg-white bg-opacity-70 rounded-3xl shadow-lg my-10 border border-white border-opacity-30 px-6 sm:px-12">
-            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">About SparkGem</h2>
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-8">About Golden Glow</h2>
             <div class="text-center max-w-4xl mx-auto space-y-4 text-gray-700">
-                <p>Welcome to **SparkGem Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
+                <p>Welcome to **Golden Glow Jewels**, where every piece tells a story of artistry, passion, and heritage. We believe that jewelry is more than just an accessory; it's a personal statement, a cherished memory, and a reflection of your unique style.</p>
                 <p>Our journey began with a simple mission: to create breathtaking jewelry that combines traditional craftsmanship with modern design. Each piece is meticulously handcrafted by skilled artisans who pour their heart and soul into every detail. We use only the finest ethically sourced materials, from stunning **diamonds** and **precious gemstones** to high-quality **gold** and **silver**, ensuring every creation is a masterpiece of enduring beauty.</p>
-                <p>We are dedicated to providing our customers with an unforgettable experience, offering a collection that is as diverse and beautiful as the people who wear it. Whether you are celebrating a special occasion or simply treating yourself, SparkGem Jewels is here to help you shine.</p>
+                <p>We are dedicated to providing our customers with an unforgettable experience, offering a collection that is as diverse and beautiful as the people who wear it. Whether you are celebrating a special occasion or simply treating yourself, Golden Glow Jewels is here to help you shine.</p>
             </div>
         </section>
 
@@ -372,7 +364,7 @@
                 <div class="space-y-2 mt-6">
                     <div class="flex items-center justify-center space-x-2">
                         <i class="fas fa-envelope text-yellow-600 text-xl"></i>
-                        <span class="text-lg">info@sparkgemjewels.com</span>
+                        <span class="text-lg">info@goldenglowjewels.com</span>
                     </div>
                     <div class="flex items-center justify-center space-x-2">
                         <i class="fas fa-phone-alt text-yellow-600 text-xl"></i>
@@ -391,7 +383,7 @@
 
     <footer class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg mt-10">
         <div class="container mx-auto px-4 py-8 text-center text-gray-600">
-            <p>&copy; 2024 SparkGem Jewels. All rights reserved.</p>
+            <p>&copy; 2024 Golden Glow Jewels. All rights reserved.</p>
         </div>
     </footer>
 
@@ -517,22 +509,15 @@
         const dots = document.querySelectorAll('.dot');
 
         function showSlide(index) {
-            // Add a short delay to allow the flip animation to complete before the next slide appears
-            setTimeout(() => {
-                if (index >= slides.length) {
-                    currentSlide = 0;
-                } else if (index < 0) {
-                    currentSlide = slides.length - 1;
-                } else {
-                    currentSlide = index;
-                }
-                sliderWrapper.style.transform = `translateX(${-currentSlide * 100}%)`;
-                updateDots();
-            }, 600); // This delay should match the transition duration
-            
-            // Add and remove flip class for the current slide
-            slides.forEach(slide => slide.classList.remove('flipped'));
-            slides[currentSlide].classList.add('flipped');
+            if (index >= slides.length) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = slides.length - 1;
+            } else {
+                currentSlide = index;
+            }
+            sliderWrapper.style.transform = `translateX(${-currentSlide * 100}%)`;
+            updateDots();
         }
 
         function nextSlide() {
